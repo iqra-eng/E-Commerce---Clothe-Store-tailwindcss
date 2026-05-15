@@ -19,46 +19,69 @@ export default function Login() {
   }
 
   return (
-    <div className="page auth-page">
-      <div className="form-container">
-        <div className="form-header">
-          <h4>Welcome Back</h4>
-          <h2>Sign In to LUXE</h2>
-          <p>Don't have an account? <Link to="/signup" className="auth-link">Create one</Link></p>
+    <div className="min-h-screen bg-bg-main flex items-center justify-center px-6 py-20">
+      <div className="max-w-md w-full bg-bg-card p-10 md:p-16 border border-border-muted shadow-sm space-y-10">
+        <div className="text-center">
+          <h4 className="text-brand-gold font-sans text-[10px] font-bold tracking-[0.2em] uppercase mb-4">Welcome Back</h4>
+          <h2 className="font-serif text-3xl md:text-4xl text-text-primary mb-3">Sign In to LUXE</h2>
+          <p className="text-text-muted text-xs">
+            Don't have an account? <Link to="/signup" className="text-brand-gold hover:underline">Create one</Link>
+          </p>
         </div>
 
-        <form id="login-form" onSubmit={handleLogin}>
-          <div>
-            <label htmlFor="login-email">Email Address</label>
-            <input type="email" id="login-email" placeholder="you@example.com" required
-              value={email} onChange={e => setEmail(e.target.value)} />
+        <form onSubmit={handleLogin} className="space-y-6">
+          <div className="space-y-2">
+            <label className="text-[10px] font-bold tracking-widest uppercase text-text-muted">Email Address</label>
+            <input 
+              type="email" 
+              placeholder="you@example.com" 
+              required
+              value={email} 
+              onChange={e => setEmail(e.target.value)}
+              className="w-full bg-brand-secondary border border-border-muted px-4 py-4 text-xs outline-none focus:border-brand-gold transition-all"
+            />
           </div>
-          <div>
-            <label htmlFor="login-password">Password</label>
-            <input type="password" id="login-password" placeholder="Enter your password" required
-              value={password} onChange={e => setPassword(e.target.value)} />
+          <div className="space-y-2">
+            <label className="text-[10px] font-bold tracking-widest uppercase text-text-muted">Password</label>
+            <input 
+              type="password" 
+              placeholder="Enter your password" 
+              required
+              value={password} 
+              onChange={e => setPassword(e.target.value)}
+              className="w-full bg-brand-secondary border border-border-muted px-4 py-4 text-xs outline-none focus:border-brand-gold transition-all"
+            />
           </div>
-          <div className="remember-row">
-            <label className="remember-label">
-              <input type="checkbox" className="checkbox-auto"
-                checked={remember} onChange={e => setRemember(e.target.checked)} />
+          <div className="flex justify-between items-center text-[10px] font-bold tracking-widest uppercase">
+            <label className="flex items-center gap-2 cursor-pointer text-text-secondary">
+              <input 
+                type="checkbox" 
+                className="w-4 h-4 accent-brand-gold"
+                checked={remember} 
+                onChange={e => setRemember(e.target.checked)} 
+              />
               Remember me
             </label>
-            <a href="#" className="forgot-link">Forgot password?</a>
+            <a href="#" className="text-brand-gold hover:underline">Forgot password?</a>
           </div>
-          <button type="submit" className="lg-button btn-full">Sign In</button>
+          <button type="submit" className="w-full bg-brand-primary text-white py-5 font-bold text-xs tracking-[0.3em] uppercase hover:bg-brand-gold transition-all duration-500 shadow-xl">
+            Sign In
+          </button>
         </form>
 
-        <div className="or-divider">
-          <div className="or-line"></div>
-          <span className="or-text">OR</span>
-          <div className="or-line"></div>
+        <div className="flex items-center gap-4 py-4">
+          <div className="h-px flex-grow bg-border-muted"></div>
+          <span className="text-[10px] font-bold tracking-widest uppercase text-text-muted">OR</span>
+          <div className="h-px flex-grow bg-border-muted"></div>
         </div>
 
-        <div className="social-btns">
-          <button className="border-button btn-full" type="button"
-            onClick={() => showToast('Google login coming soon')}>
-            <span>G</span> Continue with Google
+        <div>
+          <button 
+            className="w-full border border-border-muted py-5 flex items-center justify-center gap-3 text-text-primary text-[10px] font-bold tracking-widest uppercase hover:bg-brand-secondary transition-all" 
+            type="button"
+            onClick={() => showToast('Google login coming soon')}
+          >
+            <span className="text-brand-gold text-lg">G</span> Continue with Google
           </button>
         </div>
       </div>

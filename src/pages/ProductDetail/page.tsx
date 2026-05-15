@@ -37,121 +37,165 @@ export default function ProductDetail() {
   }
 
   return (
-    <main className="page">
-      <p className="breadcrumb">
-        <Link to="/">Home</Link> &nbsp;/&nbsp;
-        <Link to="/products">Shop</Link> &nbsp;/&nbsp;
-        <Link to="/products?cat=women">Women</Link> &nbsp;/&nbsp;
-        <span>Linen Oversized Blazer</span>
+    <main className="max-w-7xl mx-auto py-24 md:py-32 px-6">
+      <p className="flex items-center gap-2 text-[10px] font-bold tracking-[0.2em] uppercase text-text-muted mb-12">
+        <Link to="/" className="hover:text-brand-gold">Home</Link>
+        <span>/</span>
+        <Link to="/products" className="hover:text-brand-gold">Shop</Link>
+        <span>/</span>
+        <Link to="/products?cat=women" className="hover:text-brand-gold">Women</Link>
+        <span>/</span>
+        <span className="text-text-primary">Linen Oversized Blazer</span>
       </p>
 
-      <div className="split-layout-wide">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 md:gap-24">
         {/* IMAGES */}
-        <div className="pd-images-col">
-          <img src={mainImg} alt="Linen Oversized Blazer" id="main-image" className="pd-main-img" />
-          <div className="pd-thumbs">
+        <div className="lg:col-span-7 space-y-6">
+          <div className="bg-brand-secondary aspect-[4/5] overflow-hidden shadow-sm">
+            <img src={mainImg} alt="Linen Oversized Blazer" className="w-full h-full object-cover transition-all duration-700 hover:scale-105" />
+          </div>
+          <div className="flex gap-4">
             {images.map((img, i) => (
-              <img key={i} src={img} alt={`View ${i + 1}`}
-                className={`pd-thumb${mainImg === img ? ' pd-thumb-active' : ''}`}
-                onClick={() => setMainImg(img)} />
+              <div
+                key={i}
+                className={`w-24 h-32 cursor-pointer bg-brand-secondary border-2 transition-all ${mainImg === img ? 'border-brand-gold' : 'border-transparent opacity-60 hover:opacity-100'}`}
+                onClick={() => setMainImg(img)}
+              >
+                <img src={img} alt={`View ${i + 1}`} className="w-full h-full object-cover" />
+              </div>
             ))}
           </div>
         </div>
 
         {/* DETAILS */}
-        <div className="pd-info-col">
-          <div>
-            <h4 className="pd-category-tag">Women · New Arrival</h4>
-            <h1 className="pd-title">Linen Oversized Blazer</h1>
-            <div className="pd-price-row">
-              <span className="pd-price">PKR 8,500</span>
-              <span className="badge badge-success">In Stock</span>
+        <div className="lg:col-span-5 space-y-12">
+          <div className="space-y-6">
+            <h4 className="text-brand-gold font-sans text-xs font-semibold tracking-[0.2em] uppercase">Women · New Arrival</h4>
+            <h1 className="font-serif text-4xl md:text-6xl text-text-primary leading-tight">Linen Oversized Blazer</h1>
+            <div className="flex items-center gap-6">
+              <span className="font-serif text-3xl text-text-primary tracking-wider">PKR 8,500</span>
+              <span className="text-[9px] font-bold tracking-[0.2em] uppercase px-3 py-1 bg-green-status/10 text-green-status border border-green-status/20">In Stock</span>
             </div>
           </div>
 
-          <div className="divider"></div>
+          <div className="h-px bg-border-muted"></div>
 
-          <p>A relaxed, oversized blazer in 100% pure linen. Perfect for layering over tailored pieces or wearing as statement outerwear. Features single-button closure, patch pockets, and a fully lined interior.</p>
+          <p className="text-text-secondary text-sm md:text-base leading-relaxed italic">
+            A relaxed, oversized blazer in 100% pure linen. Perfect for layering over tailored pieces or wearing as statement outerwear. Features single-button closure, patch pockets, and a fully lined interior.
+          </p>
 
           {/* COLOR */}
-          <div>
-            <h4>Colour: <span className="color-label-inline">{selColor}</span></h4>
-            <div className="color-swatches">
+          <div className="space-y-4">
+            <h4 className="text-[10px] font-bold tracking-widest uppercase text-text-muted">Colour: <span className="text-text-primary font-bold italic ml-2">{selColor}</span></h4>
+            <div className="flex gap-4">
               {colors.map(c => (
                 <div key={c.name}
-                  className={`color-swatch${selColor === c.name ? ' color-swatch-active' : ''}`}
-                  style={{ background: c.hex }}
+                  className={`w-10 h-10 rounded-full cursor-pointer border-2 transition-all p-0.5 ${selColor === c.name ? 'border-brand-gold scale-110 shadow-md' : 'border-border-muted hover:border-brand-gold'}`}
                   title={c.name}
                   onClick={() => setSelColor(c.name)}
-                />
+                >
+                  <div className="w-full h-full rounded-full" style={{ background: c.hex }}></div>
+                </div>
               ))}
             </div>
           </div>
 
           {/* SIZE */}
-          <div>
-            <h4>Size: <span className="size-label-inline">{selSize}</span></h4>
-            <div className="size-btns">
+          <div className="space-y-4">
+            <div className="flex justify-between items-center">
+              <h4 className="text-[10px] font-bold tracking-widest uppercase text-text-muted">Size: <span className="text-text-primary font-bold italic ml-2">{selSize}</span></h4>
+              <a href="#" className="text-[10px] font-bold tracking-widest uppercase text-brand-gold border-b border-brand-gold hover:text-brand-contrast hover:border-brand-contrast transition-all">Size Guide ↗</a>
+            </div>
+            <div className="flex flex-wrap gap-3">
               {sizes.map(s => (
                 <button key={s} type="button"
-                  className={`tiny-button${selSize === s ? ' size-btn-active' : ' border-button'}`}
+                  className={`w-14 h-14 flex items-center justify-center text-xs font-bold tracking-widest uppercase border transition-all
+                    ${selSize === s ? 'bg-brand-primary text-white border-brand-primary shadow-lg' : 'bg-white text-text-secondary border-border-muted hover:border-brand-gold'}
+                  `}
                   onClick={() => setSelSize(s)}>
                   {s}
                 </button>
               ))}
-              <button type="button" className="border-button tiny-button size-btn-disabled" disabled>XXL</button>
+              <button type="button" className="w-14 h-14 flex items-center justify-center text-xs font-bold tracking-widest uppercase border border-border-muted bg-brand-secondary text-text-muted/30 cursor-not-allowed" disabled>XXL</button>
             </div>
-            <p className="size-guide-link"><a href="#">Size Guide ↗</a></p>
           </div>
 
           {/* QUANTITY */}
-          <div>
-            <h4>Quantity</h4>
-            <div className="qty-control-lg">
-              <button className="qty-minus border-button" type="button" onClick={() => setQty(q => Math.max(1, q - 1))}>−</button>
-              <input className="qty-input" type="number" value={qty} min={1} readOnly />
-              <button className="qty-plus border-button" type="button" onClick={() => setQty(q => q + 1)}>+</button>
+          <div className="space-y-4">
+            <h4 className="text-[10px] font-bold tracking-widest uppercase text-text-muted">Quantity</h4>
+            <div className="inline-flex items-center border border-border-muted bg-white">
+              <button className="px-6 py-4 hover:bg-brand-secondary transition-colors text-lg" onClick={() => setQty(q => Math.max(1, q - 1))}>−</button>
+              <input className="w-16 text-center text-sm font-bold outline-none" type="number" value={qty} min={1} readOnly />
+              <button className="px-6 py-4 hover:bg-brand-secondary transition-colors text-lg" onClick={() => setQty(q => q + 1)}>+</button>
             </div>
           </div>
 
           {/* CTA */}
-          <div className="pd-cta-row">
-            <button className="lg-button btn-add-to-cart" type="button" onClick={handleAddToCart}>Add to Cart 🛍</button>
-            <button className="lg-button border-button" type="button" onClick={() => showToast('Added to wishlist ♥')}>♥</button>
+          <div className="flex flex-col sm:flex-row gap-6">
+            <button
+              className="flex-grow bg-brand-primary text-white py-6 font-bold text-xs tracking-[0.3em] uppercase hover:bg-brand-gold transition-all duration-500 shadow-xl"
+              type="button"
+              onClick={handleAddToCart}
+            >
+              Add to Bag 🛍
+            </button>
+            <button
+              className="w-16 h-16 border border-border-muted flex items-center justify-center text-xl hover:bg-brand-secondary transition-colors"
+              type="button"
+              onClick={() => showToast('Added to wishlist ♥')}
+            >
+              ♥
+            </button>
           </div>
 
           {/* DETAILS CARD */}
-          <div className="pd-details-card">
-            <h4>Product Details</h4>
-            <div className="pd-details-list">
-              <p>✓ &nbsp;100% Pure Linen</p>
-              <p>✓ &nbsp;Fully lined interior</p>
-              <p>✓ &nbsp;Single-button closure with patch pockets</p>
-              <p>✓ &nbsp;Dry clean recommended</p>
-              <p>✓ &nbsp;Made in Portugal</p>
-            </div>
+          <div className="bg-brand-secondary p-8 border border-border-muted space-y-6">
+            <h4 className="text-[10px] font-bold tracking-widest uppercase text-text-primary border-b border-border-muted pb-4">Product Details</h4>
+            <ul className="space-y-4">
+              {[
+                '100% Pure Linen',
+                'Fully lined interior',
+                'Single-button closure with patch pockets',
+                'Dry clean recommended',
+                'Made in Portugal',
+              ].map(d => (
+                <li key={d} className="flex items-center gap-4 text-xs text-text-secondary italic">
+                  <span className="text-brand-gold">✦</span> {d}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
 
       {/* RELATED PRODUCTS */}
-      <div className="section-header related-section-header">
-        <div><h4>You May Also Like</h4><h2>Related Products</h2></div>
-        <Link to="/products" className="link-button">View All →</Link>
+      <div className="mt-48 flex flex-col md:flex-row justify-between items-end gap-6 mb-16 border-b border-border-muted pb-8">
+        <div>
+          <h4 className="text-brand-gold font-sans text-xs font-semibold tracking-[0.2em] uppercase mb-2">You May Also Like</h4>
+          <h2 className="font-serif text-3xl md:text-5xl font-light text-text-primary">Related Products</h2>
+        </div>
+        <Link to="/products" className="text-brand-contrast font-semibold tracking-widest uppercase text-[10px] border-b border-brand-contrast pb-1 hover:text-brand-gold hover:border-brand-gold transition-all">
+          View All →
+        </Link>
       </div>
-      <div className="card-container">
-        <div className="card related-card">
-          <img src="/images/collection_women.png" alt="Silk Wrap Dress" />
-          <div><h4>Women</h4><h3>Silk Wrap Midi Dress</h3><p>PKR 11,900</p><Link to="/product-detail">View</Link></div>
-        </div>
-        <div className="card related-card">
-          <img src="/images/hero_banner.png" alt="Linen Trousers" />
-          <div><h4>Women</h4><h3>Linen Wide Trousers</h3><p>PKR 4,800</p><Link to="/product-detail">View</Link></div>
-        </div>
-        <div className="card related-card">
-          <img src="/images/collection_women.png" alt="Cashmere" />
-          <div><h4>Women</h4><h3>Cashmere Turtleneck</h3><p>PKR 5,200</p><Link to="/product-detail">View</Link></div>
-        </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-12">
+        {[
+          { name: 'Silk Wrap Midi Dress', price: '11,900', img: '/images/collection_women.png' },
+          { name: 'Linen Wide Trousers', price: '4,800', img: '/images/hero_banner.png' },
+          { name: 'Cashmere Turtleneck', price: '5,200', img: '/images/collection_women.png' },
+        ].map((p, i) => (
+          <div key={i} className="group cursor-pointer">
+            <div className="relative overflow-hidden mb-6 aspect-[3/4] bg-brand-secondary">
+              <img src={p.img} alt={p.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            </div>
+            <div className="text-center">
+              <h4 className="text-brand-gold font-sans text-[10px] font-bold tracking-[0.2em] uppercase mb-2">Women</h4>
+              <h3 className="font-serif text-lg text-text-primary mb-2 uppercase tracking-wide group-hover:text-brand-gold transition-colors">{p.name}</h3>
+              <p className="text-text-muted font-sans text-sm tracking-widest uppercase">PKR {p.price}</p>
+            </div>
+          </div>
+        ))}
       </div>
     </main>
   )

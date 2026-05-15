@@ -60,54 +60,104 @@ export default function Orders() {
   }
 
   return (
-    <main className="page">
-      <div className="orders-page-header">
-        <div><h4>Account</h4><h1>My Orders</h1></div>
-        <Link to="/dashboard" className="link-button">← Back to Dashboard</Link>
+    <main className="max-w-7xl mx-auto py-24 md:py-32 px-6">
+      <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-20 pb-10 border-b border-border-muted">
+        <div className="text-center md:text-left">
+          <h4 className="text-brand-gold font-sans text-xs font-semibold tracking-[0.2em] uppercase mb-4">Account</h4>
+          <h1 className="font-serif text-5xl text-text-primary mb-3">My Orders</h1>
+        </div>
+        <Link to="/dashboard" className="text-brand-contrast font-semibold tracking-widest uppercase text-[10px] border-b border-brand-contrast pb-1 hover:text-brand-gold hover:border-brand-gold transition-all">
+          ← Back to Dashboard
+        </Link>
       </div>
 
       {/* FILTER BAR */}
-      <div className="filter-bar">
-        <div className="select-container filter-select">
-          <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)}>
-            <option value="">All Statuses</option>
-            <option>Processing</option>
-            <option>Shipped</option>
-            <option>Delivered</option>
-            <option>Returned</option>
-            <option>Cancelled</option>
-          </select>
-        </div>
-        <div className="select-container filter-select">
-          <select>
-            <option>Last 3 months</option>
-            <option>Last 6 months</option>
-            <option>This Year</option>
-            <option>All Time</option>
-          </select>
-        </div>
-        <input type="text" placeholder="Search order ID or product…" className="search-input"
-          value={search} onChange={e => setSearch(e.target.value)} />
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <select 
+          value={statusFilter} 
+          onChange={e => setStatusFilter(e.target.value)}
+          className="bg-brand-secondary border border-border-muted px-6 py-4 text-[10px] font-bold tracking-widest uppercase outline-none focus:border-brand-gold transition-all appearance-none cursor-pointer"
+        >
+          <option value="">All Statuses</option>
+          <option>Processing</option>
+          <option>Shipped</option>
+          <option>Delivered</option>
+          <option>Returned</option>
+          <option>Cancelled</option>
+        </select>
+        <select className="bg-brand-secondary border border-border-muted px-6 py-4 text-[10px] font-bold tracking-widest uppercase outline-none focus:border-brand-gold transition-all appearance-none cursor-pointer">
+          <option>Last 3 months</option>
+          <option>Last 6 months</option>
+          <option>This Year</option>
+          <option>All Time</option>
+        </select>
+        <input 
+          type="text" 
+          placeholder="Search order ID or product…" 
+          value={search} 
+          onChange={e => setSearch(e.target.value)}
+          className="bg-brand-secondary border border-border-muted px-6 py-4 text-xs outline-none focus:border-brand-gold transition-all"
+        />
       </div>
 
       {/* ORDERS TABLE */}
-      <div className="table-container">
-        <table>
+      <div className="overflow-x-auto mb-20 border border-border-muted bg-white shadow-sm">
+        <table className="w-full border-collapse">
           <thead>
-            <tr>
-              <th>Order ID</th><th>Date</th><th>Products</th><th>Total</th><th>Payment</th><th>Status</th><th>Actions</th>
+            <tr className="bg-brand-primary text-white">
+              <th className="px-8 py-5 text-left text-[10px] font-bold tracking-widest uppercase">Order ID</th>
+              <th className="px-8 py-5 text-left text-[10px] font-bold tracking-widest uppercase">Date</th>
+              <th className="px-8 py-5 text-left text-[10px] font-bold tracking-widest uppercase">Products</th>
+              <th className="px-8 py-5 text-left text-[10px] font-bold tracking-widest uppercase">Total</th>
+              <th className="px-8 py-5 text-left text-[10px] font-bold tracking-widest uppercase">Payment</th>
+              <th className="px-8 py-5 text-left text-[10px] font-bold tracking-widest uppercase">Status</th>
+              <th className="px-8 py-5 text-left text-[10px] font-bold tracking-widest uppercase">Actions</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="divide-y divide-border-muted">
             {filtered.map(order => (
-              <tr key={order.id}>
-                <td><strong>{order.id}</strong></td>
-                <td>{order.date}</td>
-                <td className="td-wrap">{order.products}</td>
-                <td>{order.total}</td>
-                <td>{order.payment}</td>
-                <td><span className={`badge ${order.badgeClass}`}>{order.status}</span></td>
-                <td className="td-actions">{getActions(order)}</td>
+              <tr key={order.id} className="hover:bg-brand-secondary transition-colors group">
+                <td className="px-8 py-8 font-sans text-xs font-bold text-text-primary tracking-widest uppercase">{order.id}</td>
+                <td className="px-8 py-8 font-sans text-xs text-text-muted italic">{order.date}</td>
+                <td className="px-8 py-8 font-sans text-xs text-text-secondary max-w-[300px] break-words leading-relaxed">{order.products}</td>
+                <td className="px-8 py-8 font-sans text-xs font-bold text-text-primary">{order.total}</td>
+                <td className="px-8 py-8 font-sans text-xs text-text-muted">{order.payment}</td>
+                <td className="px-8 py-8">
+                  <span className={`text-[9px] font-bold tracking-widest uppercase px-3 py-1 bg-white border border-border-muted shadow-sm
+                    ${order.status === 'Processing' ? 'text-amber-600' : ''}
+                    ${order.status === 'Shipped' ? 'text-blue-600' : ''}
+                    ${order.status === 'Delivered' ? 'text-green-status' : ''}
+                    ${order.status === 'Returned' ? 'text-red-600' : ''}
+                    ${order.status === 'Cancelled' ? 'text-text-muted' : ''}
+                  `}>
+                    {order.status}
+                  </span>
+                </td>
+                <td className="px-8 py-8">
+                  <div className="flex gap-4">
+                    {order.status === 'Processing' && (
+                      <>
+                        <button className="text-[10px] font-bold tracking-widest uppercase text-brand-gold hover:text-brand-primary transition-colors border-b border-brand-gold" onClick={() => showToast('Order details opened')}>Details</button>
+                        <button className="text-[10px] font-bold tracking-widest uppercase text-red-500 hover:text-red-700 transition-colors border-b border-red-500" onClick={() => showToast('Order cancellation requested', 'error')}>Cancel</button>
+                      </>
+                    )}
+                    {order.status === 'Shipped' && (
+                      <>
+                        <button className="text-[10px] font-bold tracking-widest uppercase text-brand-gold hover:text-brand-primary transition-colors border-b border-brand-gold" onClick={() => showToast('Tracking info opened')}>Track</button>
+                        <button className="text-[10px] font-bold tracking-widest uppercase text-text-secondary hover:text-brand-primary transition-colors border-b border-border-muted" onClick={() => showToast('Support ticket created')}>Support</button>
+                      </>
+                    )}
+                    {order.status === 'Delivered' && (
+                      <>
+                        <button className="text-[10px] font-bold tracking-widest uppercase text-brand-gold hover:text-brand-primary transition-colors border-b border-brand-gold" onClick={() => showToast('Leave a review')}>Review</button>
+                        <button className="text-[10px] font-bold tracking-widest uppercase text-text-secondary hover:text-brand-primary transition-colors border-b border-border-muted" onClick={() => showToast('Reorder placed!')}>Reorder</button>
+                      </>
+                    )}
+                    {(order.status === 'Returned' || order.status === 'Cancelled') && (
+                      <button className="text-[10px] font-bold tracking-widest uppercase text-text-secondary hover:text-brand-primary transition-colors border-b border-border-muted" onClick={() => showToast('Action performed!')}>Reorder</button>
+                    )}
+                  </div>
+                </td>
               </tr>
             ))}
           </tbody>
@@ -115,11 +165,20 @@ export default function Orders() {
       </div>
 
       {/* PAGINATION */}
-      <div className="pagination">
-        <button className="border-button tiny-button pagination-active" type="button">1</button>
-        <button className="border-button tiny-button" type="button">2</button>
-        <button className="border-button tiny-button" type="button">3</button>
-        <button className="border-button tiny-button" type="button">Next →</button>
+      <div className="flex justify-center gap-4">
+        {[1, 2, 3].map(p => (
+          <button 
+            key={p} 
+            className={`w-10 h-10 flex items-center justify-center text-[10px] font-bold tracking-widest uppercase border transition-all
+              ${p === 1 ? 'bg-brand-primary text-white border-brand-primary' : 'bg-white text-text-secondary border-border-muted hover:border-brand-gold'}
+            `}
+          >
+            {p}
+          </button>
+        ))}
+        <button className="px-6 h-10 flex items-center justify-center text-[10px] font-bold tracking-widest uppercase border border-border-muted hover:border-brand-gold bg-white text-text-secondary transition-all">
+          Next →
+        </button>
       </div>
     </main>
   )

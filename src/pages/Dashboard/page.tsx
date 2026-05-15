@@ -14,107 +14,132 @@ export default function Dashboard() {
   const saveProfile = (e: React.FormEvent) => { e.preventDefault(); showToast('Changes saved successfully!') }
 
   return (
-    <main className="page">
+    <main className="max-w-7xl mx-auto py-24 md:py-32 px-6">
 
       {/* WELCOME BAR */}
-      <div className="welcome-bar">
-        <div>
-          <h4>Welcome back</h4>
-          <h1>Iqra Ahmed</h1>
-          <p className="member-note">Member since January 2025 &nbsp;·&nbsp; <span className="gold">Gold Member</span></p>
+      <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-20 pb-10 border-b border-border-muted">
+        <div className="text-center md:text-left">
+          <h4 className="text-brand-gold font-sans text-xs font-semibold tracking-[0.2em] uppercase mb-4">Welcome back</h4>
+          <h1 className="font-serif text-5xl text-text-primary mb-3">Iqra Ahmed</h1>
+          <p className="text-text-muted text-sm font-light tracking-wide italic">
+            Member since January 2025 &nbsp;·&nbsp; <span className="text-brand-gold font-bold uppercase not-italic">Gold Member</span>
+          </p>
         </div>
-        <a href="#profile-section"><button className="border-button sm-button">Edit Profile</button></a>
+        <div className="flex gap-4">
+          <a href="#profile-section">
+            <button className="px-8 py-3 bg-brand-primary text-white text-[10px] font-bold tracking-widest uppercase hover:bg-brand-gold transition-all duration-300">
+              Edit Settings
+            </button>
+          </a>
+        </div>
       </div>
 
       {/* STATS */}
-      <div className="stats-bar">
-        <div className="stat-card"><span>Total Orders</span><span>24</span></div>
-        <div className="stat-card"><span>Pending</span><span>3</span></div>
-        <div className="stat-card"><span>Delivered</span><span>19</span></div>
-        <div className="stat-card"><span>Total Spent</span><span>PKR 184K</span></div>
-        <div className="stat-card"><span>Wishlist Items</span><span>7</span></div>
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-6 mb-24">
+        {[
+          { label: 'Total Orders', val: '24' },
+          { label: 'Pending', val: '3' },
+          { label: 'Delivered', val: '19' },
+          { label: 'Total Spent', val: 'PKR 184K' },
+          { label: 'Wishlist', val: '7' },
+        ].map((s, i) => (
+          <div key={i} className="bg-brand-secondary p-8 border border-border-muted text-center flex flex-col gap-2 hover:shadow-md transition-shadow">
+            <span className="text-[9px] font-bold tracking-[0.2em] uppercase text-text-muted">{s.label}</span>
+            <span className="font-serif text-2xl text-text-primary">{s.val}</span>
+          </div>
+        ))}
       </div>
 
       {/* RECENT ORDERS */}
-      <div className="section-header">
-        <div><h4>Activity</h4><h2>Recent Orders</h2></div>
-        <Link to="/orders" className="link-button">View All Orders →</Link>
+      <div className="flex flex-col md:flex-row justify-between items-end gap-6 mb-12">
+        <div>
+          <h4 className="text-brand-gold font-sans text-xs font-semibold tracking-[0.2em] uppercase mb-2">Activity</h4>
+          <h2 className="font-serif text-3xl md:text-5xl font-light text-text-primary">Recent Orders</h2>
+        </div>
+        <Link to="/orders" className="text-brand-contrast font-semibold tracking-widest uppercase text-[10px] border-b border-brand-contrast pb-1 hover:text-brand-gold hover:border-brand-gold transition-all">
+          View All Orders →
+        </Link>
       </div>
 
-      <div className="table-container">
-        <table>
+      <div className="overflow-x-auto mb-32 border border-border-muted bg-white">
+        <table className="w-full border-collapse">
           <thead>
-            <tr>
-              <th>Order ID</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th>Action</th>
+            <tr className="bg-brand-primary text-white">
+              <th className="px-8 py-5 text-left text-[10px] font-bold tracking-widest uppercase">Order ID</th>
+              <th className="px-8 py-5 text-left text-[10px] font-bold tracking-widest uppercase">Date</th>
+              <th className="px-8 py-5 text-left text-[10px] font-bold tracking-widest uppercase">Items</th>
+              <th className="px-8 py-5 text-left text-[10px] font-bold tracking-widest uppercase">Total</th>
+              <th className="px-8 py-5 text-left text-[10px] font-bold tracking-widest uppercase">Status</th>
+              <th className="px-8 py-5 text-left text-[10px] font-bold tracking-widest uppercase">Action</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>#LX-00241</td><td>28 Apr 2026</td><td>Linen Blazer, Silk Scarf</td><td>PKR 12,400</td>
-              <td><span className="badge badge-warning">Processing</span></td>
-              <td><Link to="/orders"><button className="tiny-button border-button">Details</button></Link></td>
-            </tr>
-            <tr>
-              <td>#LX-00238</td><td>21 Apr 2026</td><td>Wool Overcoat</td><td>PKR 14,200</td>
-              <td><span className="badge badge-info">Shipped</span></td>
-              <td><Link to="/orders"><button className="tiny-button border-button">Track</button></Link></td>
-            </tr>
-            <tr>
-              <td>#LX-00229</td><td>14 Apr 2026</td><td>Silk Wrap Dress, Trousers</td><td>PKR 19,700</td>
-              <td><span className="badge badge-success">Delivered</span></td>
-              <td><Link to="/orders"><button className="tiny-button border-button">Review</button></Link></td>
-            </tr>
-            <tr>
-              <td>#LX-00215</td><td>02 Apr 2026</td><td>Slim Chinos</td><td>PKR 6,800</td>
-              <td><span className="badge badge-success">Delivered</span></td>
-              <td><Link to="/orders"><button className="tiny-button border-button">Review</button></Link></td>
-            </tr>
-            <tr>
-              <td>#LX-00199</td><td>18 Mar 2026</td><td>Cashmere Turtleneck</td><td>PKR 9,500</td>
-              <td><span className="badge badge-danger">Returned</span></td>
-              <td><Link to="/orders"><button className="tiny-button border-button">Details</button></Link></td>
-            </tr>
+          <tbody className="divide-y divide-border-muted">
+            {[
+              { id: '#LX-00241', date: '28 Apr 2026', items: 'Linen Blazer, Silk Scarf', total: 'PKR 12,400', status: 'Processing', color: 'text-amber-600' },
+              { id: '#LX-00238', date: '21 Apr 2026', items: 'Wool Overcoat', total: 'PKR 14,200', status: 'Shipped', color: 'text-blue-600' },
+              { id: '#LX-00229', date: '14 Apr 2026', items: 'Silk Wrap Dress, Trousers', total: 'PKR 19,700', status: 'Delivered', color: 'text-green-status' },
+              { id: '#LX-00215', date: '02 Apr 2026', items: 'Slim Chinos', total: 'PKR 6,800', status: 'Delivered', color: 'text-green-status' },
+              { id: '#LX-00199', date: '18 Mar 2026', items: 'Cashmere Turtleneck', total: 'PKR 9,500', status: 'Returned', color: 'text-red-600' },
+            ].map((o, i) => (
+              <tr key={i} className="hover:bg-brand-secondary transition-colors group">
+                <td className="px-8 py-6 font-sans text-xs font-bold text-text-primary tracking-widest uppercase">{o.id}</td>
+                <td className="px-8 py-6 font-sans text-xs text-text-muted italic">{o.date}</td>
+                <td className="px-8 py-6 font-sans text-xs text-text-secondary">{o.items}</td>
+                <td className="px-8 py-6 font-sans text-xs font-bold text-text-primary">{o.total}</td>
+                <td className="px-8 py-6">
+                  <span className={`text-[9px] font-bold tracking-widest uppercase px-3 py-1 bg-white border border-border-muted shadow-sm ${o.color}`}>{o.status}</span>
+                </td>
+                <td className="px-8 py-6 text-right">
+                  <Link to="/orders" className="text-[10px] font-bold tracking-widest uppercase text-brand-gold hover:text-brand-contrast transition-colors border-b border-brand-gold">
+                    Details
+                  </Link>
+                </td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
 
       {/* PROFILE SECTION */}
-      <div id="profile-section" className="section-header profile-section-header">
-        <div><h4>Account</h4><h2>Profile Settings</h2></div>
+      <div id="profile-section" className="flex flex-col md:flex-row justify-between items-end gap-6 mb-16 border-b border-border-muted pb-8">
+        <div>
+          <h4 className="text-brand-gold font-sans text-xs font-semibold tracking-[0.2em] uppercase mb-2">Account</h4>
+          <h2 className="font-serif text-3xl md:text-5xl font-light text-text-primary">Profile Settings</h2>
+        </div>
       </div>
 
-      <div className="profile-forms">
-        <div className="form-container profile-form-card">
-          <h3 className="profile-form-title">Personal Info</h3>
-          <form onSubmit={saveProfile}>
-            <div><label>First Name</label><input type="text" value={profile.fname} required onChange={setP('fname')} /></div>
-            <div><label>Last Name</label><input type="text" value={profile.lname} required onChange={setP('lname')} /></div>
-            <div><label>Email</label><input type="email" value={profile.email} required onChange={setP('email')} /></div>
-            <div><label>Phone</label><input type="tel" value={profile.phone} onChange={setP('phone')} /></div>
-            <button type="submit" className="sm-button btn-save">Save Changes</button>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div className="bg-bg-card p-10 md:p-12 border border-border-muted shadow-sm space-y-10">
+          <h3 className="font-serif text-2xl text-text-primary uppercase tracking-widest border-b border-border-muted pb-6">Personal Info</h3>
+          <form onSubmit={saveProfile} className="space-y-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="space-y-3"><label className="text-[10px] font-bold tracking-widest uppercase text-text-muted">First Name</label><input type="text" value={profile.fname} required onChange={setP('fname')} className="w-full bg-brand-secondary border border-border-muted px-4 py-3 text-xs outline-none focus:border-brand-gold transition-all" /></div>
+              <div className="space-y-3"><label className="text-[10px] font-bold tracking-widest uppercase text-text-muted">Last Name</label><input type="text" value={profile.lname} required onChange={setP('lname')} className="w-full bg-brand-secondary border border-border-muted px-4 py-3 text-xs outline-none focus:border-brand-gold transition-all" /></div>
+            </div>
+            <div className="space-y-3"><label className="text-[10px] font-bold tracking-widest uppercase text-text-muted">Email</label><input type="email" value={profile.email} required onChange={setP('email')} className="w-full bg-brand-secondary border border-border-muted px-4 py-3 text-xs outline-none focus:border-brand-gold transition-all" /></div>
+            <div className="space-y-3"><label className="text-[10px] font-bold tracking-widest uppercase text-text-muted">Phone</label><input type="tel" value={profile.phone} onChange={setP('phone')} className="w-full bg-brand-secondary border border-border-muted px-4 py-3 text-xs outline-none focus:border-brand-gold transition-all" /></div>
+            <button type="submit" className="w-full bg-brand-primary text-white py-5 font-bold text-[11px] tracking-[0.3em] uppercase hover:bg-brand-gold transition-all duration-500 shadow-xl">Save Changes</button>
           </form>
         </div>
 
-        <div className="form-container profile-form-card">
-          <h3 className="profile-form-title">Shipping Address</h3>
-          <form onSubmit={saveProfile}>
-            <div><label>Street Address</label><input type="text" placeholder="House #5, Street 12" value={address.line} onChange={setA('line')} /></div>
-            <div><label>City</label><input type="text" placeholder="Karachi" value={address.city} onChange={setA('city')} /></div>
-            <div className="addr-row">
-              <div className="addr-col">
-                <label>Province</label>
-                <div className="select-container">
-                  <select value={address.province} onChange={setA('province')}>
-                    <option>Sindh</option><option>Punjab</option><option>KPK</option><option>Balochistan</option>
-                  </select>
-                </div>
+        <div className="bg-bg-card p-10 md:p-12 border border-border-muted shadow-sm space-y-10">
+          <h3 className="font-serif text-2xl text-text-primary uppercase tracking-widest border-b border-border-muted pb-6">Shipping Address</h3>
+          <form onSubmit={saveProfile} className="space-y-8">
+            <div className="space-y-3"><label className="text-[10px] font-bold tracking-widest uppercase text-text-muted">Street Address</label><input type="text" placeholder="House #5, Street 12" value={address.line} onChange={setA('line')} className="w-full bg-brand-secondary border border-border-muted px-4 py-3 text-xs outline-none focus:border-brand-gold transition-all" /></div>
+            <div className="space-y-3"><label className="text-[10px] font-bold tracking-widest uppercase text-text-muted">City</label><input type="text" placeholder="Karachi" value={address.city} onChange={setA('city')} className="w-full bg-brand-secondary border border-border-muted px-4 py-3 text-xs outline-none focus:border-brand-gold transition-all" /></div>
+            <div className="grid grid-cols-2 gap-8">
+              <div className="space-y-3">
+                <label className="text-[10px] font-bold tracking-widest uppercase text-text-muted">Province</label>
+                <select value={address.province} onChange={setA('province')} className="w-full bg-brand-secondary border border-border-muted px-4 py-3 text-xs font-bold tracking-widest uppercase outline-none focus:border-brand-gold transition-all">
+                  <option>Sindh</option><option>Punjab</option><option>KPK</option><option>Balochistan</option>
+                </select>
               </div>
-              <div className="addr-col">
-                <label>Postal Code</label>
-                <input type="text" placeholder="75500" value={address.zip} onChange={setA('zip')} />
+              <div className="space-y-3">
+                <label className="text-[10px] font-bold tracking-widest uppercase text-text-muted">Postal Code</label>
+                <input type="text" placeholder="75500" value={address.zip} onChange={setA('zip')} className="w-full bg-brand-secondary border border-border-muted px-4 py-3 text-xs outline-none focus:border-brand-gold transition-all" />
               </div>
             </div>
-            <button type="submit" className="sm-button btn-save">Save Address</button>
+            <button type="submit" className="w-full bg-brand-primary text-white py-5 font-bold text-[11px] tracking-[0.3em] uppercase hover:bg-brand-gold transition-all duration-500 shadow-xl">Save Address</button>
           </form>
         </div>
       </div>

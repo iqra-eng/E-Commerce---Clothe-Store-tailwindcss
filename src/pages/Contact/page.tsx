@@ -28,113 +28,140 @@ export default function Contact() {
   return (
     <>
       {/* PAGE HEADER */}
-      <div className="page-hero-banner">
-        <h4>GET IN TOUCH</h4>
-        <h1>Contact Us</h1>
-        <p>We'd love to hear from you. Whether it's a question about an order, a styling query, or just a hello — our team is here.</p>
+      <div className="bg-brand-primary py-32 px-6 text-center border-b border-border-muted">
+        <h4 className="text-brand-gold font-sans text-xs font-semibold tracking-[0.3em] uppercase mb-6 animate-fade-in">GET IN TOUCH</h4>
+        <h1 className="text-white font-serif text-5xl md:text-7xl font-light tracking-[0.05em] mb-8">Contact Us</h1>
+        <p className="text-brand-accent/60 text-lg md:text-xl font-light tracking-wide max-w-2xl mx-auto leading-relaxed">
+          We'd love to hear from you. Whether it's a question about an order, a styling query, or just a hello — our team is here.
+        </p>
       </div>
 
-      <main className="page">
-        <div className="split-layout-wide">
+      <main className="max-w-7xl mx-auto py-24 md:py-32 px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-20">
 
           {/* CONTACT FORM */}
-          <div className="form-col">
-            <div className="form-container form-container-flush">
-              <h3 className="form-section-title">Send a Message</h3>
-              <form id="contact-form" onSubmit={handleContact}>
-                <div className="form-row">
-                  <div className="form-row-col">
-                    <label htmlFor="c-fname">First Name</label>
-                    <input type="text" id="c-fname" placeholder="Iqra" required value={form.fname} onChange={set('fname')} />
+          <div className="lg:col-span-7">
+            <div className="bg-bg-card p-10 md:p-16 border border-border-muted shadow-sm space-y-12">
+              <h3 className="font-serif text-3xl text-text-primary border-b border-border-muted pb-8 uppercase tracking-widest">Send a Message</h3>
+              <form onSubmit={handleContact} className="space-y-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold tracking-widest uppercase text-text-muted">First Name</label>
+                    <input type="text" placeholder="Iqra" required value={form.fname} onChange={set('fname')} className="w-full bg-brand-secondary border border-border-muted px-4 py-4 text-xs outline-none focus:border-brand-gold transition-all" />
                   </div>
-                  <div className="form-row-col">
-                    <label htmlFor="c-lname">Last Name</label>
-                    <input type="text" id="c-lname" placeholder="Ahmed" required value={form.lname} onChange={set('lname')} />
-                  </div>
-                </div>
-                <div>
-                  <label htmlFor="c-email">Email Address</label>
-                  <input type="email" id="c-email" placeholder="you@example.com" required value={form.email} onChange={set('email')} />
-                </div>
-                <div>
-                  <label htmlFor="c-phone">Phone (optional)</label>
-                  <input type="tel" id="c-phone" placeholder="+92 300 0000000" value={form.phone} onChange={set('phone')} />
-                </div>
-                <div>
-                  <label htmlFor="c-subject">Subject</label>
-                  <div className="select-container">
-                    <select id="c-subject" value={form.subject} onChange={set('subject')}>
-                      <option>Order Enquiry</option>
-                      <option>Return / Refund</option>
-                      <option>Product Question</option>
-                      <option>Styling Advice</option>
-                      <option>Partnership / Press</option>
-                      <option>Other</option>
-                    </select>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold tracking-widest uppercase text-text-muted">Last Name</label>
+                    <input type="text" placeholder="Ahmed" required value={form.lname} onChange={set('lname')} className="w-full bg-brand-secondary border border-border-muted px-4 py-4 text-xs outline-none focus:border-brand-gold transition-all" />
                   </div>
                 </div>
-                <div>
-                  <label htmlFor="c-message">Your Message</label>
-                  <textarea id="c-message" placeholder="Tell us how we can help…" rows={5} required
-                    value={form.message} onChange={set('message')}></textarea>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold tracking-widest uppercase text-text-muted">Email Address</label>
+                  <input type="email" placeholder="you@example.com" required value={form.email} onChange={set('email')} className="w-full bg-brand-secondary border border-border-muted px-4 py-4 text-xs outline-none focus:border-brand-gold transition-all" />
                 </div>
-                <button type="submit" className="lg-button btn-full">Send Message →</button>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold tracking-widest uppercase text-text-muted">Phone (optional)</label>
+                  <input type="tel" placeholder="+92 300 0000000" value={form.phone} onChange={set('phone')} className="w-full bg-brand-secondary border border-border-muted px-4 py-4 text-xs outline-none focus:border-brand-gold transition-all" />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold tracking-widest uppercase text-text-muted">Subject</label>
+                  <select value={form.subject} onChange={set('subject')} className="w-full bg-brand-secondary border border-border-muted px-4 py-4 text-xs font-bold tracking-widest uppercase outline-none focus:border-brand-gold transition-all appearance-none cursor-pointer">
+                    <option>Order Enquiry</option>
+                    <option>Return / Refund</option>
+                    <option>Product Question</option>
+                    <option>Styling Advice</option>
+                    <option>Partnership / Press</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-bold tracking-widest uppercase text-text-muted">Your Message</label>
+                  <textarea placeholder="Tell us how we can help…" rows={5} required value={form.message} onChange={set('message')} className="w-full bg-brand-secondary border border-border-muted px-4 py-4 text-xs outline-none focus:border-brand-gold transition-all resize-none"></textarea>
+                </div>
+                <button type="submit" className="w-full bg-brand-primary text-white py-6 font-bold text-xs tracking-[0.3em] uppercase hover:bg-brand-gold transition-all duration-500 shadow-xl">
+                  Send Message →
+                </button>
               </form>
             </div>
           </div>
 
           {/* CONTACT INFO CARDS */}
-          <div className="info-cards-col">
-            <div className="card card-full">
-              <div className="card-inner-pad">
-                <h3>📍 Visit Us</h3>
-                <p>LUXE Flagship Store<br />45-B, Zamzama Boulevard<br />Phase 5, DHA, Karachi, Pakistan</p>
-                <p className="text-muted-sm">Mon – Sat: 10am – 9pm<br />Sunday: 12pm – 7pm</p>
-              </div>
+          <div className="lg:col-span-5 space-y-10">
+            <div className="bg-bg-card p-10 border border-border-muted hover:border-brand-gold transition-colors group">
+              <h3 className="font-serif text-xl text-text-primary mb-6 flex items-center gap-4">
+                <span className="text-brand-gold text-2xl group-hover:scale-110 transition-transform">📍</span> Visit Us
+              </h3>
+              <p className="text-text-secondary text-sm leading-relaxed mb-4">
+                LUXE Flagship Store<br />
+                45-B, Zamzama Boulevard<br />
+                Phase 5, DHA, Karachi, Pakistan
+              </p>
+              <p className="text-[10px] font-bold tracking-widest uppercase text-text-muted border-t border-border-muted pt-4">
+                Mon – Sat: 10am – 9pm<br />
+                Sunday: 12pm – 7pm
+              </p>
             </div>
-            <div className="card card-full">
-              <div className="card-inner-pad">
-                <h3>📞 Call Us</h3>
-                <p><a href="tel:+922135740000" className="text-gold-link">+92 21 3574 0000</a></p>
-                <p className="text-muted-sm">Available Mon–Sat, 9am – 8pm</p>
-              </div>
+
+            <div className="bg-bg-card p-10 border border-border-muted hover:border-brand-gold transition-colors group">
+              <h3 className="font-serif text-xl text-text-primary mb-6 flex items-center gap-4">
+                <span className="text-brand-gold text-2xl group-hover:scale-110 transition-transform">📞</span> Call Us
+              </h3>
+              <p className="mb-4">
+                <a href="tel:+922135740000" className="text-brand-contrast font-serif text-lg hover:text-brand-gold transition-colors">+92 21 3574 0000</a>
+              </p>
+              <p className="text-[10px] font-bold tracking-widest uppercase text-text-muted border-t border-border-muted pt-4">
+                Available Mon–Sat, 9am – 8pm
+              </p>
             </div>
-            <div className="card card-full">
-              <div className="card-inner-pad">
-                <h3>✉ Email Us</h3>
-                <p><a href="mailto:hello@luxe.pk" className="text-gold-link">hello@luxe.pk</a></p>
-                <p><a href="mailto:support@luxe.pk" className="text-muted-link">support@luxe.pk</a></p>
-                <p className="text-muted-sm">We respond within 24 hours.</p>
+
+            <div className="bg-bg-card p-10 border border-border-muted hover:border-brand-gold transition-colors group">
+              <h3 className="font-serif text-xl text-text-primary mb-6 flex items-center gap-4">
+                <span className="text-brand-gold text-2xl group-hover:scale-110 transition-transform">✉</span> Email Us
+              </h3>
+              <div className="space-y-2 mb-4">
+                <a href="mailto:hello@luxe.pk" className="block text-brand-gold font-serif text-lg hover:underline transition-all">hello@luxe.pk</a>
+                <a href="mailto:support@luxe.pk" className="block text-text-muted text-sm hover:text-brand-contrast transition-all italic">support@luxe.pk</a>
               </div>
+              <p className="text-[10px] font-bold tracking-widest uppercase text-text-muted border-t border-border-muted pt-4">
+                We respond within 24 hours.
+              </p>
             </div>
-            <div className="card card-full">
-              <div className="card-inner-pad">
-                <h3>🔗 Follow LUXE</h3>
-                <div className="social-links">
-                  <a href="#" className="social-link">Instagram</a>
-                  <a href="#" className="social-link">Facebook</a>
-                  <a href="#" className="social-link">Pinterest</a>
-                  <a href="#" className="social-link">TikTok</a>
-                </div>
+
+            <div className="bg-bg-card p-10 border border-border-muted hover:border-brand-gold transition-colors group">
+              <h3 className="font-serif text-xl text-text-primary mb-6 flex items-center gap-4">
+                <span className="text-brand-gold text-2xl group-hover:scale-110 transition-transform">🔗</span> Follow LUXE
+              </h3>
+              <div className="flex flex-wrap gap-x-8 gap-y-4">
+                {['Instagram', 'Facebook', 'Pinterest', 'TikTok'].map(s => (
+                  <a key={s} href="#" className="text-[10px] font-bold tracking-widest uppercase text-text-secondary hover:text-brand-gold transition-colors border-b border-transparent hover:border-brand-gold">
+                    {s}
+                  </a>
+                ))}
               </div>
             </div>
           </div>
         </div>
 
         {/* FAQ */}
-        <div className="section-header section-header-mt">
-          <div><h4>Common Questions</h4><h2>FAQ</h2></div>
+        <div className="mt-48 text-center mb-20">
+          <h4 className="text-brand-gold font-sans text-xs font-semibold tracking-[0.2em] uppercase mb-4 text-center">Common Questions</h4>
+          <h2 className="font-serif text-4xl md:text-6xl font-light text-text-primary text-center">FAQ</h2>
         </div>
 
-        <div className="faq-list">
+        <div className="max-w-4xl mx-auto space-y-6">
           {faqs.map((faq, i) => (
-            <div className="faq-item" key={i}>
-              <button className="border-button faq-btn" type="button" onClick={() => setOpenFaq(openFaq === i ? null : i)}>
-                <span>{faq.q}</span>
-                <span>{openFaq === i ? '−' : '+'}</span>
+            <div className="border border-border-muted overflow-hidden" key={i}>
+              <button 
+                className="w-full flex justify-between items-center px-10 py-8 bg-white hover:bg-brand-secondary transition-all text-left" 
+                type="button" 
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+              >
+                <span className="font-serif text-lg md:text-xl text-text-primary tracking-wide">{faq.q}</span>
+                <span className="text-brand-gold text-2xl font-light">{openFaq === i ? '−' : '+'}</span>
               </button>
-              <div className={`faq-body${openFaq === i ? ' open' : ''}`}>
-                <p>{faq.a}</p>
+              <div className={`transition-all duration-500 overflow-hidden ${openFaq === i ? 'max-h-[500px] border-t border-border-muted' : 'max-h-0'}`}>
+                <div className="px-10 py-8 bg-brand-secondary">
+                  <p className="text-text-muted text-sm leading-relaxed italic">{faq.a}</p>
+                </div>
               </div>
             </div>
           ))}
