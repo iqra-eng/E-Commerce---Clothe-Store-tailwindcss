@@ -1,0 +1,250 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+/* =========================================================
+   DESIGN TOKENS  registered with Tailwind v4 @theme
+========================================================= */
+@theme {
+  --color-brand-primary:    #1a1a1a;
+  --color-brand-secondary:  #f5f5f0;
+  --color-brand-gold:       #c8a96e;
+  --color-brand-muted:      #6b6b6b;
+  --color-brand-accent:     #e8e0d5;
+  --color-bg-main:          #fafaf8;
+  --color-bg-card:          #ffffff;
+  --color-text-primary:     #1a1a1a;
+  --color-text-secondary:   #3d3d3d;
+  --color-text-muted:       #8a8a8a;
+  --color-border-muted:     #ebebeb;
+  --color-border-secondary: #d4d4d0;
+  --color-border-focus:     #c8a96e;
+  --color-border-highlight: #6b6b6b;
+  --color-green-status:     #27ae60;
+  --font-sans:  'Inter', sans-serif;
+  --font-serif: 'Cormorant Garamond', serif;
+  --shadow-sm:  0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md:  0 6px 24px rgba(0,0,0,0.10);
+  --radius-sm:  4px;
+  --radius-md:  8px;
+}
+
+/* =========================================================
+   CSS VARIABLES  kept for JS dark-mode toggle
+========================================================= */
+:root {
+  --brand-primary-color:      #1a1a1a;
+  --brand-secondary-color:    #f5f5f0;
+  --brand-third-color:        #c8a96e;
+  --brand-accent-color:       #e8e0d5;
+  --bg-main:                  #fafaf8;
+  --bg-card:                  #ffffff;
+  --text-primary-color:       #1a1a1a;
+  --text-secondary-color:     #3d3d3d;
+  --text-muted-color:         #8a8a8a;
+  --text-highlighted-color:   #ffffff;
+  --border-primary-color:     #1a1a1a;
+  --border-secondary-color:   #d4d4d0;
+  --border-muted-color:       #ebebeb;
+  --border-focus-color:       #c8a96e;
+  --border-highlighted-color: #6b6b6b;
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --transition: 0.3s ease;
+  --shadow-sm:  0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md:  0 6px 24px rgba(0,0,0,0.10);
+}
+
+[data-theme="dark"] {
+  --bg-main:                  #111110;
+  --bg-card:                  #1e1e1c;
+  --text-primary-color:       #f0ede8;
+  --text-secondary-color:     #c8c4bc;
+  --text-muted-color:         #7a7872;
+  --border-primary-color:     #f0ede8;
+  --border-secondary-color:   #2e2e2c;
+  --border-muted-color:       #252522;
+  --border-highlighted-color: #4a4a48;
+}
+
+/* =========================================================
+   BASE LAYER  global element defaults
+========================================================= */
+@layer base {
+  *, *::before, *::after {
+    @apply box-border m-0 p-0;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-main);
+    color: var(--text-primary-color);
+    @apply text-[15px] leading-[1.7] transition-colors duration-300;
+  }
+
+  h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    @apply font-light tracking-[0.08em] leading-tight;
+    color: var(--text-primary-color);
+  }
+
+  h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    @apply font-normal tracking-[0.06em];
+    color: var(--text-primary-color);
+  }
+
+  h3 {
+    font-family: var(--font-sans);
+    @apply text-[1rem] font-semibold tracking-[0.12em] uppercase;
+    color: var(--text-primary-color);
+  }
+
+  h4 {
+    font-family: var(--font-sans);
+    @apply text-[0.85rem] font-medium tracking-[0.08em] uppercase;
+    color: var(--text-muted-color);
+  }
+
+  p {
+    @apply text-[0.95rem] leading-[1.8];
+    color: var(--text-secondary-color);
+  }
+
+  a {
+    @apply no-underline transition-colors duration-300;
+    color: inherit;
+  }
+
+  label {
+    @apply text-[0.72rem] font-semibold tracking-[0.12em] uppercase;
+    color: var(--text-muted-color);
+  }
+
+  button {
+    font-family: var(--font-sans);
+    @apply text-[0.78rem] font-semibold tracking-[0.14em] uppercase cursor-pointer
+           px-7 py-3 rounded-[var(--radius-sm)] inline-flex items-center gap-2
+           transition-all duration-300;
+    border: 1.5px solid var(--brand-primary-color);
+    background-color: var(--brand-primary-color);
+    color: var(--text-highlighted-color);
+  }
+
+  button:hover {
+    background-color: var(--brand-third-color);
+    border-color: var(--brand-third-color);
+    @apply text-white -translate-y-px;
+  }
+
+  input {
+    font-family: var(--font-sans);
+    @apply w-full px-[14px] py-[11px] text-[0.9rem] rounded-[var(--radius-sm)]
+           outline-none transition-all duration-300;
+    color: var(--text-primary-color);
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-secondary-color);
+  }
+
+  input:focus {
+    border-color: var(--border-focus-color);
+    background-color: var(--bg-card);
+    box-shadow: 0 0 0 3px rgba(200,169,110,0.15);
+  }
+
+  select {
+    font-family: var(--font-sans);
+    @apply w-full px-[14px] py-[10px] text-[0.88rem] rounded-[var(--radius-sm)]
+           appearance-none cursor-pointer outline-none transition-all duration-300;
+    color: var(--text-primary-color);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-secondary-color);
+  }
+
+  select:hover  { border-color: var(--border-highlighted-color); }
+  select:focus  { border-color: var(--border-focus-color); box-shadow: 0 0 0 3px rgba(200,169,110,0.15); }
+  select:disabled { @apply opacity-50 cursor-not-allowed; background-color: var(--bg-main); }
+
+  form textarea {
+    font-family: var(--font-sans);
+    @apply w-full px-[14px] py-[11px] text-[0.9rem] rounded-[var(--radius-sm)]
+           outline-none resize-y min-h-[120px] transition-all duration-300;
+    color: var(--text-primary-color);
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-secondary-color);
+  }
+
+  form textarea:focus {
+    border-color: var(--border-focus-color);
+    background-color: var(--bg-card);
+    box-shadow: 0 0 0 3px rgba(200,169,110,0.15);
+  }
+
+  table {
+    @apply w-full border-collapse text-[0.88rem];
+    background-color: var(--bg-card);
+  }
+
+  table thead {
+    background-color: var(--brand-primary-color);
+    @apply text-white;
+  }
+
+  table th {
+    @apply px-5 py-[14px] text-[0.7rem] font-semibold tracking-[0.14em]
+           uppercase text-left whitespace-nowrap text-white;
+  }
+
+  table td {
+    @apply px-5 py-[14px] align-middle whitespace-nowrap overflow-hidden
+           text-ellipsis max-w-[240px];
+    color: var(--text-secondary-color);
+    border-bottom: 1px solid var(--border-muted-color);
+  }
+
+  table tbody tr:nth-child(odd)  { background-color: var(--bg-card); }
+  table tbody tr:nth-child(even) { background-color: var(--bg-main); }
+  table tbody tr:hover           { @apply cursor-pointer; background-color: rgba(200,169,110,0.08); }
+  table tbody tr:last-child td   { @apply border-b-0; }
+
+  footer {
+    background-color: var(--brand-primary-color);
+    color: var(--brand-secondary-color);
+    @apply mt-20 px-10 pt-[60px] pb-[30px];
+  }
+
+  nav {
+    @apply flex items-center justify-between sticky top-0 z-[1000]
+           h-16 px-10 transition-all duration-300;
+    background-color: var(--bg-main);
+    border-bottom: 1px solid var(--border-muted-color);
+  }
+
+  nav > a {
+    font-family: var(--font-serif);
+    @apply text-[1.6rem] font-semibold tracking-[0.2em] uppercase no-underline;
+    color: var(--text-primary-color);
+  }
+
+  nav ul {
+    @apply flex items-center list-none gap-8;
+  }
+
+  nav a {
+    @apply text-[0.72rem] font-medium tracking-[0.14em] uppercase no-underline
+           py-1 border-b border-transparent transition-all duration-300;
+    color: var(--text-secondary-color);
+  }
+
+  nav a:hover {
+    color: var(--text-primary-color);
+    border-bottom-color: var(--brand-third-color);
+  }
+
+  nav li { @apply relative; }
+}
